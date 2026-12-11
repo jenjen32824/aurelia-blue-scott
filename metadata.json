@@ -1,0 +1,6 @@
+{
+  "name": "S.S. Horizon Terminal",
+  "description": "Private Aurelia Blue submarine bridge HUD and executive-functioning command terminal for Explorer Scott.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

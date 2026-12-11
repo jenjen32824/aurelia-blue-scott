@@ -1,0 +1,862 @@
+{
+  "entities": {
+    "HorizonShip": {
+      "title": "HorizonShip",
+      "description": "Shared S.S. Horizon Terminal state for Explorer Scott, including surface zones, streak, containment pod, databank unlocks, and protocol scaffolding configuration.",
+      "type": "object",
+      "properties": {
+        "selectedTitle": {
+          "type": "string",
+          "description": "Authorized bridge title for Scott",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "selectedVoice": {
+          "type": "string",
+          "description": "Active Gemini TTS male voice name for Blue",
+          "enum": [
+            "Charon",
+            "Orus",
+            "Enceladus",
+            "Iapetus",
+            "Alnilam",
+            "Schedar",
+            "Fenrir",
+            "Achird",
+            "Puck",
+            "Algieba",
+            "Umbriel",
+            "Zubenelgenubi"
+          ]
+        },
+        "selectedVoiceSpeed": {
+          "type": "number",
+          "description": "Web Audio TTS playback rate preset (0.85, 0.91, 0.96, or 1.0)"
+        },
+        "driveImageIds": {
+          "type": "object",
+          "description": "Cloud-synced Google Drive FILE_ID mappings for map, insignia, and surface zones"
+        },
+        "mapHotspotOffsets": {
+          "type": "object",
+          "description": "Percentage coordinate nudge offsets (dx, dy) per map sector"
+        },
+        "subMapCoords": {
+          "type": "object",
+          "description": "Percentage coordinates (x, y) for Subterranean chambers (nova_gloom, lucent_geode, luminous_vault)"
+        },
+        "showHotspotGuides": {
+          "type": "boolean",
+          "description": "Parent alignment toggle to preview hotspot outlines on the Aurelia Blue map"
+        },
+        "zonePacingMultiplier": {
+          "type": "number",
+          "description": "Calibrated pacing multiplier for proportional zone telemetry progression (0.5, 1.0, or 1.5)"
+        },
+        "vZeroFix1Applied": {
+          "type": "boolean",
+          "description": "One-time v_zero_fix_1 migration flag confirming stale initial 10% zone values were cleared to 0"
+        },
+        "insigniaCrops": {
+          "type": "object",
+          "description": "Per-badge circular crop coordinates (source, xPct, yPct, radiusPct) for auto-extracted insignias"
+        },
+        "explorerAccessCode": {
+          "type": "string",
+          "description": "4-digit front-door device lock code",
+          "minLength": 4,
+          "maxLength": 4,
+          "pattern": "^[0-9]{4}$"
+        },
+        "streakDays": {
+          "type": "number",
+          "description": "Current system streak in days (0-9999)"
+        },
+        "zones": {
+          "type": "object",
+          "description": "Progress percentages (0-100) for all 6 surface zones and Zone 7 Abyssal Frontier"
+        },
+        "abyssalVisible": {
+          "type": "boolean",
+          "description": "Whether Zone 7 Abyssal Frontier is revealed"
+        },
+        "overnightContainmentEnabled": {
+          "type": "boolean",
+          "description": "Whether evening-earned capsules are held until morning synchronization"
+        },
+        "overnightContainmentPod": {
+          "type": "number",
+          "description": "Count of capsules currently held in Overnight Containment"
+        },
+        "earnedCapsules": {
+          "type": "number",
+          "description": "Total decrypted Resonance Capsules earned"
+        },
+        "ledgerUnlocked": {
+          "type": "boolean",
+          "description": "Whether Resonance Ledger databank slot is unlocked"
+        },
+        "ledgerCount": {
+          "type": "number",
+          "description": "Count of decrypted entries in Resonance Ledger"
+        },
+        "ledgerUrl": {
+          "type": "string",
+          "description": "External Canva Resonance Ledger URL",
+          "maxLength": 500
+        },
+        "compendiumUnlocked": {
+          "type": "boolean",
+          "description": "Whether Field Compendium databank slot is unlocked"
+        },
+        "compendiumCount": {
+          "type": "number",
+          "description": "Count of logged entries in Field Compendium"
+        },
+        "compendiumUrl": {
+          "type": "string",
+          "description": "External Canva Field Compendium URL",
+          "maxLength": 500
+        },
+        "checklistDriveUrl": {
+          "type": "string",
+          "description": "Optional Google Drive PDF link fallback for Foodie S2 Checklist",
+          "maxLength": 500
+        },
+        "showFullChecklistNames": {
+          "type": "boolean",
+          "description": "Parent toggle in 2027 to show full artifact names on unearned Check-Off Sheet entries"
+        },
+        "vVoiceSpeed10Applied": {
+          "type": "boolean",
+          "description": "One-time migration flag confirming voice speed reset from 0.91x to 1.0x"
+        },
+        "actScore": {
+          "type": "number",
+          "description": "Explorer Scott ACT score tracker (unlocks Archipelago & Creature Lab at >= 24)"
+        },
+        "cltScore": {
+          "type": "number",
+          "description": "Explorer Scott CLT score tracker (unlocks Archipelago & Creature Lab at >= 82)"
+        },
+        "cltTarget": {
+          "type": "number",
+          "description": "Explorer Scott CLT target denominator (default 82)"
+        },
+        "prioritizeUnownedToys": {
+          "type": "boolean",
+          "description": "Prioritize unowned physical toys when drawing Resonance Capsules"
+        },
+        "act24Unlocked": {
+          "type": "boolean",
+          "description": "Stage 1 ACT 24 flag unlocking The Aurelian Archipelago, 4-Step Creature Authoring, zypurium_initial note, and subtle vent clue"
+        },
+        "subterraneanMapUnlocked": {
+          "type": "boolean",
+          "description": "Unlocks the expandable Subterranean Deep Descent Map button on the Bridge Map"
+        },
+        "subterraneanHidePrintedNames": {
+          "type": "boolean",
+          "description": "Hide HTML chamber labels on the Subterranean Deep Descent Map when printed directly on the map artwork"
+        },
+        "novaGloomUnlocked": {
+          "type": "boolean",
+          "description": "Illuminates Nova Gloom chamber (Zone 8) and Field Compendium Zone 8"
+        },
+        "lucentGeodeUnlocked": {
+          "type": "boolean",
+          "description": "Illuminates The Lucent Geode Cavern chamber (Zone 9) and Field Compendium Zone 9"
+        },
+        "luminousVaultUnlocked": {
+          "type": "boolean",
+          "description": "Illuminates Luminous Vault chamber (Zone 10) and Field Compendium Zone 10"
+        },
+        "relicBookUnlocked": {
+          "type": "boolean",
+          "description": "Manual or milestone unlock flag for Subterranean Relic Book navigation and databank slot"
+        },
+        "upgradesBayUnlocked": {
+          "type": "boolean",
+          "description": "Unlock flag for Drydock & Suit Bay top navigation tab (true once >= 1 Suit or Ship upgrade is earned or manually unlocked)"
+        },
+        "earnedSuitUpgrades": {
+          "type": "array",
+          "description": "Ordered list of earned Exo-Suit upgrade codes (EXO-01..EXO-06)"
+        },
+        "earnedShipUpgrades": {
+          "type": "array",
+          "description": "Ordered list of earned S.S. Horizon vessel upgrade codes (SHIP-01..SHIP-06)"
+        },
+        "unlockedUpgrades": {
+          "type": "array",
+          "description": "IDs of Suit and S.S. Horizon Ship upgrade blueprints unlocked at 50% and 100% zone stability"
+        },
+        "unlockedRelics": {
+          "type": "array",
+          "description": "IDs of recovered Subterranean Relics (#S01-#S18) unlocked in Book 3 Subterranean Relic & Artifact Vault"
+        },
+        "unlockedCreatureIds": {
+          "type": "array",
+          "description": "Zero-spoiler slugs of Creature Dossier cards discovered by Scott via Bio-Scan or authored in Lab"
+        },
+        "unlockedRewardIds": {
+          "type": "array",
+          "description": "Zero-spoiler itemIds of Foodie Mini Brands Reward cards earned by Scott via Resonance Capsules"
+        },
+        "unlockedRelicIds": {
+          "type": "array",
+          "description": "Canonical synced array of recovered Subterranean Relic IDs"
+        },
+        "unlockedUpgradeIds": {
+          "type": "array",
+          "description": "Canonical synced array of installed Suit and Ship Upgrade IDs"
+        },
+        "briefingSeen": {
+          "type": "boolean",
+          "description": "Whether Explorer Scott has dismissed the interactive Bridge Briefing tutorial"
+        },
+        "usedGreetingIds": {
+          "type": "array",
+          "description": "Rolling non-repeating humor bank line IDs already spoken by Blue"
+        },
+        "finaleUnlocked": {
+          "type": "boolean",
+          "description": "Stage 2 Program Finale flag unlocking zypurium_final and S.S. Horizon return divider"
+        },
+        "act24GrandFinaleUnlocked": {
+          "type": "boolean",
+          "description": "Legacy alias synced with finaleUnlocked"
+        },
+        "allowAiImageGeneration": {
+          "type": "boolean",
+          "description": "Parent toggle (PIN: 2027) allowing on-demand AI image generation (~$0.04/image); defaults ON when act24Unlocked is true and can be toggled OFF anytime for $0 sketch/upload mode"
+        },
+        "archipelagoPinPos": {
+          "type": "object",
+          "description": "Calibrated percentage coordinates (xPct, yPct) for The Aurelian Archipelago beacon pin on the Aurelia Map"
+        },
+        "preferBuiltInCapsuleAnim": {
+          "type": "boolean",
+          "description": "Use built-in 3D Resonance Capsule Spin & Burst animation even if a custom video file is loaded"
+        },
+        "lastShowerDateKey": {
+          "type": "string",
+          "description": "Local YYYY-MM-DD date of last completed Protocol C shower for streak tracking",
+          "maxLength": 20
+        },
+        "openingVideoUrl": {
+          "type": "string",
+          "description": "URL for Transmission 00 opening cutscene",
+          "maxLength": 500
+        },
+        "capsuleVideoUrl": {
+          "type": "string",
+          "description": "URL fallback for Resonance Capsule Spin & Open video",
+          "maxLength": 500
+        },
+        "capsuleClipStartSec": {
+          "type": "number",
+          "description": "Resonance Capsule splicer clip start time in seconds (0-3600)"
+        },
+        "capsuleClipEndSec": {
+          "type": "number",
+          "description": "Resonance Capsule splicer clip end time in seconds (0-3600)"
+        },
+        "capsuleMuteOriginalAudio": {
+          "type": "boolean",
+          "description": "Legacy mute flag synced inversely with playOriginalVideoAudio"
+        },
+        "capsuleExplosionTimestampSec": {
+          "type": "number",
+          "description": "Legacy absolute timestamp fallback in seconds (0-3600)"
+        },
+        "playOriginalVideoAudio": {
+          "type": "boolean",
+          "description": "Play uploaded Canva .mp4 original Dream Chime audio at volume 1.0 (default true); when false, mutes video and uses synth/custom chime"
+        },
+        "topMaskHeightPct": {
+          "type": "number",
+          "description": "Seamless dark gradient top-text mask height percentage over capsule video (20-45, default 34)"
+        },
+        "capsuleHeaderText": {
+          "type": "string",
+          "description": "Glowing cyan header text centered inside top masked area over capsule video",
+          "maxLength": 140
+        },
+        "explosionTriggerFromEnd": {
+          "type": "number",
+          "description": "Seconds before video end to trigger Cyan Resonance Explosion shockwave (0.0-2.0, default 0.45)"
+        },
+        "bioScanVideoUrl": {
+          "type": "string",
+          "description": "URL fallback for Creature Bio-Scan Reveal video",
+          "maxLength": 500
+        },
+        "autoPlayOpeningVideo": {
+          "type": "boolean",
+          "description": "Auto-launch Transmission 00 on Day One initialization"
+        },
+        "dayOneOpeningWatched": {
+          "type": "boolean",
+          "description": "Whether the opening transmission has been launched"
+        },
+        "onboardingCompleted": {
+          "type": "boolean",
+          "description": "Whether Explorer Scott has completed the Day One onboarding & opening video"
+        },
+        "onboardingProfile": {
+          "type": "object",
+          "description": "Explorer setup metadata (explorerName, primaryGoal, wakeTime)"
+        },
+        "pillLoadout": {
+          "type": "object",
+          "description": "Parent-editable AM, Breakfast Note, and PM nutrient capsule loadout"
+        },
+        "pillRefillProgress": {
+          "type": "object",
+          "description": "4-week AM/PM monthly pill organizer refill verification progress"
+        },
+        "userLists": {
+          "type": "array",
+          "description": "Built-in sector lists and custom user-created lists synced across My Lists, Sector Views, and Blue intercom"
+        },
+        "sanctumResonanceMode": {
+          "type": "boolean",
+          "description": "Whether Sanctum Resonance Mode is currently active"
+        },
+        "legendaryUpgradeCount": {
+          "type": "number",
+          "description": "Number of times Explorer Scott has stabilized via Sanctum Resonance"
+        },
+        "legendaryUpgradeUnlocked": {
+          "type": "boolean",
+          "description": "Permanent Legendary Ship / Suit Upgrade badge status"
+        },
+        "goalProgress": {
+          "type": "object",
+          "description": "Practice count, scaffolding stage (1-5), and last practiced timestamp per canonical curriculum goal"
+        },
+        "pinnedWeeklyGoalIds": {
+          "type": "array",
+          "description": "Up to 3 Weekly Focus Target goal IDs pinned by parent for Post-School Debriefing and Bonus Radar"
+        },
+        "parentCalibrationNote": {
+          "type": "string",
+          "description": "Optional parent calibration note (e.g. upcoming exams or schedule shifts) for Blue debriefing context",
+          "maxLength": 500
+        },
+        "activeEvaPassage": {
+          "type": "string",
+          "description": "Parent-uploaded ACT/CLT passage, Spanish prompt, or scenario for Alien Terminal Decryption EVA",
+          "maxLength": 5000
+        },
+        "protocolStages": {
+          "type": "object",
+          "description": "Scaffolding stage (0-5, default Stage 1 Micro-Scaffolding; Stage 0 Full Body-Doubling Co-Pilot) per protocol A-E"
+        },
+        "targetRoutineStages": {
+          "type": "object",
+          "description": "Scaffolding stage (0-5) across the 6 Stage-0 target routines (shower, amHygiene, pmHygiene, bedroom, laundry, studying)"
+        },
+        "routineMasteryStreaks": {
+          "type": "object",
+          "description": "0-14 routine mastery counters per target routine (separate from System Honesty Streak)"
+        },
+        "routineMissCounters": {
+          "type": "object",
+          "description": "Consecutive quality-miss counters per target routine (3 consecutive misses reset routineMasteryStreaks to 0/14 and downshift 1 stage)"
+        },
+        "transmissionUrls": {
+          "type": "object",
+          "description": "Video/embed URLs for transmissions t00-t08"
+        },
+        "unlockedTransmissions": {
+          "type": "number",
+          "description": "Number of unlocked ship transmissions (1-9)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp"
+        }
+      },
+      "required": [
+        "selectedTitle",
+        "explorerAccessCode",
+        "streakDays",
+        "zones",
+        "abyssalVisible",
+        "overnightContainmentEnabled",
+        "overnightContainmentPod",
+        "earnedCapsules",
+        "ledgerUnlocked",
+        "ledgerCount",
+        "ledgerUrl",
+        "compendiumUnlocked",
+        "compendiumCount",
+        "compendiumUrl",
+        "openingVideoUrl",
+        "autoPlayOpeningVideo",
+        "dayOneOpeningWatched",
+        "sanctumResonanceMode",
+        "legendaryUpgradeCount",
+        "legendaryUpgradeUnlocked",
+        "protocolStages",
+        "transmissionUrls",
+        "unlockedTransmissions",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MissionLog": {
+      "title": "MissionLog",
+      "description": "Protocol synchronization, mission completion, and Sanctum stabilization log entry.",
+      "type": "object",
+      "properties": {
+        "shipId": {
+          "type": "string",
+          "description": "Target ship document identifier (explorer_scott)",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "protocolId": {
+          "type": "string",
+          "description": "Protocol identifier (A, B, C, D, E, SANCTUM, SYNC)",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "title": {
+          "type": "string",
+          "description": "Human-readable log event title",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "authorizedTitle": {
+          "type": "string",
+          "description": "Authorized title active when logged",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "summary": {
+          "type": "string",
+          "description": "Details of synchronization or debrief",
+          "maxLength": 500
+        },
+        "capsulesAwarded": {
+          "type": "number",
+          "description": "Number of capsules awarded in this log"
+        },
+        "durationSeconds": {
+          "type": "number",
+          "description": "Elapsed duration in seconds"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        }
+      },
+      "required": [
+        "shipId",
+        "protocolId",
+        "title",
+        "authorizedTitle",
+        "summary",
+        "capsulesAwarded",
+        "durationSeconds",
+        "createdAt"
+      ]
+    },
+    "VaultEntry": {
+      "title": "VaultEntry",
+      "description": "Resonance capsule, suit upgrade, or containment item stored in S.S. Horizon vault.",
+      "type": "object",
+      "properties": {
+        "shipId": {
+          "type": "string",
+          "description": "Target ship document identifier (explorer_scott)",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "kind": {
+          "type": "string",
+          "description": "Entry category (capsule, upgrade, transmission, note)",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "label": {
+          "type": "string",
+          "description": "Vault entry title",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "zone": {
+          "type": "string",
+          "description": "Associated ship zone",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "status": {
+          "type": "string",
+          "description": "Vault item state (contained, decrypted, active)",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "detail": {
+          "type": "string",
+          "description": "Descriptive vault entry note",
+          "maxLength": 400
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        }
+      },
+      "required": [
+        "shipId",
+        "kind",
+        "label",
+        "zone",
+        "status",
+        "detail",
+        "createdAt"
+      ]
+    },
+    "HorizonAsset": {
+      "title": "HorizonAsset",
+      "description": "Compressed 16:9 visual canon artwork asset stored in its own subcollection document for cross-device iPad/desktop sync.",
+      "type": "object",
+      "properties": {
+        "shipId": {
+          "type": "string",
+          "description": "Target ship document identifier (explorer_scott)",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "slotKey": {
+          "type": "string",
+          "description": "Canonical Box 1 slot key (e.g., aurelia_blue_map, transmission_00, glowfin_divider, glowfin_scene_1, glowfin_scene_2, glowfin_scene_3, glowfin_insignia, glowfin_template)",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "dataUrl": {
+          "type": "string",
+          "description": "Compressed 1600x900 JPEG/WebP or 256x256 PNG image data URL under 960KB",
+          "maxLength": 960000
+        },
+        "fileName": {
+          "type": "string",
+          "description": "Original uploaded file name",
+          "maxLength": 160
+        },
+        "dividerCleaned": {
+          "type": "boolean",
+          "description": "Whether a Zone Divider sheet has been scrubbed to remove COMPENDIUM ZONE LOG subtitle text"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp"
+        }
+      },
+      "required": [
+        "shipId",
+        "slotKey",
+        "dataUrl",
+        "fileName",
+        "updatedAt"
+      ]
+    },
+    "RewardCard": {
+      "title": "RewardCard",
+      "description": "Box 2 Foodie Mini Brands reward card (#001-#160+ or unnumbered slug) with originalFileName, physical stash flag, next-drop queue, and decryption status.",
+      "type": "object",
+      "properties": {
+        "shipId": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "itemId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "pageNumber": { "type": "number" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "rarity": {
+          "type": "string",
+          "enum": [
+            "Mini Minis",
+            "Super Rare",
+            "Ultra Rare",
+            "Exclusive",
+            "Legendary",
+            "Luxury",
+            "Iconic",
+            "Rare",
+            "Common"
+          ]
+        },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 220 },
+        "originalFileName": { "type": "string", "minLength": 1, "maxLength": 220 },
+        "dataUrl": { "type": "string", "maxLength": 960000 },
+        "inPhysicalStash": { "type": "boolean" },
+        "physicalCollected": { "type": "boolean" },
+        "queuedNextDrop": { "type": "boolean" },
+        "unlocked": { "type": "boolean" },
+        "unlockedAt": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "shipId",
+        "itemId",
+        "pageNumber",
+        "title",
+        "rarity",
+        "fileName",
+        "dataUrl",
+        "inPhysicalStash",
+        "queuedNextDrop",
+        "unlocked",
+        "unlockedAt",
+        "updatedAt"
+      ]
+    },
+    "CollectionPage": {
+      "title": "CollectionPage",
+      "description": "Box 2 Collection Card summary page (pages 1-23) unlocked automatically when all uploaded cards on that page are decrypted.",
+      "type": "object",
+      "properties": {
+        "shipId": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "pageNumber": { "type": "number" },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 220 },
+        "dataUrl": { "type": "string", "maxLength": 960000 },
+        "unlocked": { "type": "boolean" },
+        "unlockedAt": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "shipId",
+        "pageNumber",
+        "fileName",
+        "dataUrl",
+        "unlocked",
+        "unlockedAt",
+        "updatedAt"
+      ]
+    },
+    "CreatureDossier": {
+      "title": "CreatureDossier",
+      "description": "Box 2 Creature Dossier card mapped to a zone, keeping Zypurium strictly locked behind ACT 24 / Grand Finale.",
+      "type": "object",
+      "properties": {
+        "shipId": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-z0-9_]+$" },
+        "zoneKey": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "zoneNumber": { "type": "number" },
+        "creatureName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 220 },
+        "dataUrl": { "type": "string", "maxLength": 960000 },
+        "isSpoilerZypurium": { "type": "boolean" },
+        "unlocked": { "type": "boolean" },
+        "lockedNoRevision": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "shipId",
+        "slug",
+        "zoneKey",
+        "zoneNumber",
+        "creatureName",
+        "fileName",
+        "dataUrl",
+        "isSpoilerZypurium",
+        "unlocked",
+        "updatedAt"
+      ]
+    },
+    "BookPage": {
+      "title": "BookPage",
+      "description": "Box 2 Ledger/Compendium cover, intro, back, checklist PDF/image, or Capsule Pod asset.",
+      "type": "object",
+      "properties": {
+        "shipId": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "slotKey": {
+          "type": "string",
+          "enum": [
+            "ledger_front",
+            "ledger_intro",
+            "ledger_back",
+            "ledger_checklist",
+            "checklist_pdf",
+            "capsule_pod",
+            "compendium_front",
+            "compendium_intro",
+            "compendium_back",
+            "relic_vault_front",
+            "relic_vault_intro",
+            "vault_cover",
+            "vault_intro",
+            "vault_back_cover",
+            "relic_s01",
+            "relic_s02",
+            "relic_s03",
+            "relic_s04",
+            "relic_s05",
+            "relic_s06",
+            "relic_s07",
+            "relic_s08",
+            "relic_s09",
+            "relic_s10",
+            "relic_s11",
+            "relic_s12",
+            "relic_s13",
+            "relic_s14",
+            "relic_s15",
+            "relic_s16",
+            "relic_s17",
+            "relic_s18",
+            "suit_1",
+            "suit_2",
+            "suit_3",
+            "suit_4",
+            "suit_5",
+            "suit_6",
+            "ship_1",
+            "ship_2",
+            "ship_3",
+            "ship_4",
+            "ship_5",
+            "ship_6"
+          ]
+        },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 220 },
+        "mimeType": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "dataUrl": { "type": "string", "maxLength": 960000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "shipId",
+        "slotKey",
+        "fileName",
+        "mimeType",
+        "dataUrl",
+        "updatedAt"
+      ]
+    },
+    "CloudVaultAsset": {
+      "title": "CloudVaultAsset",
+      "description": "Self-contained cloud media manifest document mirroring Box 1, Box 2, Insignias, Buoyancy Archive, Comedy MP3s, and MP4 Videos.",
+      "type": "object",
+      "properties": {
+        "shipId": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "assetKey": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "category": {
+          "type": "string",
+          "enum": ["mapsAndZones", "insignias", "rewardsAndBooks", "comedyMp3s", "videosMp4"]
+        },
+        "sourceStore": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "slotOrId": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "mimeType": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "totalBytes": { "type": "number" },
+        "chunkCount": { "type": "number" },
+        "metaJson": { "type": "string", "maxLength": 32000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "shipId",
+        "assetKey",
+        "category",
+        "sourceStore",
+        "slotOrId",
+        "fileName",
+        "mimeType",
+        "totalBytes",
+        "chunkCount",
+        "updatedAt"
+      ]
+    },
+    "CloudVaultChunk": {
+      "title": "CloudVaultChunk",
+      "description": "Binary Firestore Bytes chunk (<=700KB) belonging to a CloudVaultAsset.",
+      "type": "object",
+      "properties": {
+        "shipId": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "assetKey": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "chunkIndex": { "type": "number" },
+        "data": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["shipId", "assetKey", "chunkIndex", "data", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/horizons/{horizonId}": {
+      "schema": {
+        "$ref": "#/entities/HorizonShip"
+      },
+      "description": "Primary ship telemetry document at horizons/explorer_scott."
+    },
+    "/horizons/{horizonId}/logs/{logId}": {
+      "schema": {
+        "$ref": "#/entities/MissionLog"
+      },
+      "description": "Subcollection storing completed protocols, sync gates, and sensor checks."
+    },
+    "/horizons/{horizonId}/vault/{vaultId}": {
+      "schema": {
+        "$ref": "#/entities/VaultEntry"
+      },
+      "description": "Subcollection storing Resonance Capsules, overnight containment pods, and upgrades."
+    },
+    "/horizons/{horizonId}/assets/{assetId}": {
+      "schema": {
+        "$ref": "#/entities/HorizonAsset"
+      },
+      "description": "Legacy subcollection storing compressed visual canon artwork per slotKey."
+    },
+    "/horizons/{horizonId}/box1_assets/{assetId}": {
+      "schema": {
+        "$ref": "#/entities/HorizonAsset"
+      },
+      "description": "Standalone per-slot Box 1 visual canon artwork document (dividers, scene_1..3, insignias, templates, planetary maps)."
+    },
+    "/horizons/{horizonId}/rewards/{itemId}": {
+      "schema": {
+        "$ref": "#/entities/RewardCard"
+      },
+      "description": "Subcollection storing individual Box 2 Foodie Mini Brands reward cards (001-119)."
+    },
+    "/horizons/{horizonId}/collection_pages/{pageDocId}": {
+      "schema": {
+        "$ref": "#/entities/CollectionPage"
+      },
+      "description": "Subcollection storing Box 2 Collection Card summary pages (page_1 through page_23)."
+    },
+    "/horizons/{horizonId}/creatures/{creatureSlug}": {
+      "schema": {
+        "$ref": "#/entities/CreatureDossier"
+      },
+      "description": "Subcollection storing Box 2 Creature Dossier cards per zone."
+    },
+    "/horizons/{horizonId}/book_pages/{slotKey}": {
+      "schema": {
+        "$ref": "#/entities/BookPage"
+      },
+      "description": "Subcollection storing Ledger/Compendium covers, intros, backs, capsule pod, and checklist PDF."
+    },
+    "/horizons/{horizonId}/cloud_vault/{assetId}": {
+      "schema": {
+        "$ref": "#/entities/CloudVaultAsset"
+      },
+      "description": "Self-contained cloud media vault manifest documents."
+    },
+    "/horizons/{horizonId}/cloud_vault/{assetId}/chunks/{chunkId}": {
+      "schema": {
+        "$ref": "#/entities/CloudVaultChunk"
+      },
+      "description": "Binary Firestore Bytes chunks (<=700KB each) for cloud media vault assets."
+    }
+  }
+}
